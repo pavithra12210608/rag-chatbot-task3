@@ -1,0 +1,534 @@
+data: **Answer*
+
+data: * 
+
+data: from 
+
+data: th
+
+data: e 
+
+data: documen
+
+data: t.
+data: 
+data: 
+
+data: - 
+
+data: Que
+
+data: stion: 
+
+data: Pr
+
+data: evious 
+
+data: co
+
+data: nversatio
+
+data: n:
+data: 
+
+data: user: 
+
+data: What 
+
+data: is 
+
+data: t
+
+data: he 
+
+data: refund
+
+data:  window?
+data: 
+
+data: assistant
+
+data: : 
+
+data: **Answe
+
+data: r** 
+
+data: from 
+
+data: the 
+
+data: docum
+
+data: ent.
+data: 
+data: 
+
+data: - 
+
+data: Q
+
+data: uestion: 
+
+data: Current 
+
+data: q
+
+data: uestion: 
+
+data: What 
+
+data: is 
+
+data: t
+
+data: he 
+
+data: refund
+
+data:  window?
+data: 
+
+data: 
+data: Answer 
+
+data: t
+
+data: he 
+
+data: curren
+
+data: t 
+
+data: questio
+
+data: n 
+
+data: using 
+
+data: t
+
+data: he 
+
+data: suppli
+
+data: ed 
+
+data: docume
+
+data: nt 
+
+data: contex
+
+data: t. 
+
+data: Use 
+
+data: co
+
+data: nversatio
+
+data: n 
+
+data: history
+
+data:  only 
+
+data: to 
+
+data: resolve 
+
+data: r
+
+data: eferences
+
+data:  in 
+
+data: follo
+
+data: w-up 
+
+data: ques
+
+data: tions. 
+
+data: If
+
+data:  the 
+
+data: docu
+
+data: ment 
+
+data: does
+
+data:  not 
+
+data: cont
+
+data: ain 
+
+data: the 
+
+data: a
+
+data: nswer, 
+
+data: sa
+
+data: y 
+
+data: so 
+
+data: rath
+
+data: er 
+
+data: than 
+
+data: i
+
+data: nventing 
+
+data: informati
+
+data: on.
+data: 
+
+data: - 
+
+data: Con
+
+data: text: 
+
+data: Sou
+
+data: rce: 
+
+data: poli
+
+data: cy.txt 
+
+data: Ch
+
+data: unk: 
+
+data: 0 
+
+data: Co
+
+data: ntent: 
+
+data: Re
+
+data: fund 
+
+data: poli
+
+data: cy: 
+
+data: custo
+
+data: mers 
+
+data: may 
+
+data: return 
+
+data: it
+
+data: ems 
+
+data: withi
+
+data: n 
+
+data: 30 
+
+data: days
+
+data:  for 
+
+data: a 
+
+data: fu
+
+data: ll 
+
+data: refund
+
+data: . 
+
+data: Shippin
+
+data: g 
+
+data: is 
+
+data: free
+
+data:  for 
+
+data: orde
+
+data: rs 
+
+data: above 
+
+data: 50 
+
+data: dollar
+
+data: s.
+data: 
+data: 
+
+data: ```te
+
+data: xt
+data: 
+
+data: fake-l
+
+data: lm: 
+
+data: deter
+
+data: ministic 
+
+data: test 
+
+data: outp
+
+data: ut
+data: 
+
+data: ```
+data: 
+data: 
+
+data: C
+
+data: urrent 
+
+data: qu
+
+data: estion: 
+
+data: S
+
+data: hipping 
+
+data: r
+
+data: ules?
+data: 
+data: 
+
+data: An
+
+data: swer 
+
+data: the 
+
+data: current 
+
+data: q
+
+data: uestion 
+
+data: u
+
+data: sing 
+
+data: the 
+
+data: supplied 
+
+data: document 
+
+data: context. 
+
+data: Use 
+
+data: conve
+
+data: rsation 
+
+data: h
+
+data: istory 
+
+data: on
+
+data: ly 
+
+data: to 
+
+data: res
+
+data: olve 
+
+data: refe
+
+data: rences 
+
+data: in
+
+data:  follow-u
+
+data: p 
+
+data: questio
+
+data: ns. 
+
+data: If 
+
+data: th
+
+data: e 
+
+data: documen
+
+data: t 
+
+data: does 
+
+data: no
+
+data: t 
+
+data: contain
+
+data:  the 
+
+data: answ
+
+data: er, 
+
+data: say 
+
+data: s
+
+data: o 
+
+data: rather 
+
+data: than 
+
+data: inve
+
+data: nting 
+
+data: inf
+
+data: ormation.
+
+data: 
+data: - 
+
+data: Contex
+
+data: t: 
+
+data: Source
+
+data: : 
+
+data: policy.
+
+data: txt 
+
+data: Chunk
+
+data: : 
+
+data: 0 
+
+data: Conte
+
+data: nt: 
+
+data: Refun
+
+data: d 
+
+data: policy:
+
+data:  customer
+
+data: s 
+
+data: may 
+
+data: ret
+
+data: urn 
+
+data: items
+
+data:  within 
+
+data: 3
+
+data: 0 
+
+data: days 
+
+data: fo
+
+data: r 
+
+data: a 
+
+data: full 
+
+data: refund. 
+
+data: S
+
+data: hipping 
+
+data: i
+
+data: s 
+
+data: free 
+
+data: fo
+
+data: r 
+
+data: orders 
+
+data: above 
+
+data: 50 
+
+data: dollars.
+data: 
+
+data: 
+data: ```text
+data: 
+
+data: fake-llm:
+
+data:  determin
+
+data: istic 
+
+data: tes
+
+data: t 
+
+data: output
+data: 
+
+data: ```
+
+data: [SOURCES] [{"document_name": "policy.txt", "page": null, "filename": "policy.txt", "chunk_index": 0, "distance": 0.9535888433456421}]
+
+data: [DONE]
+

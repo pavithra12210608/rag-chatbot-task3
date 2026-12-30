@@ -1,0 +1,119 @@
+# Start everything:   docker compose up --build
+# Stop (keep data):   docker compose down
+# Stop + wipe data:   docker compose down -v
+#
+# Settings come from .env (never copied into the image). Inside Docker the
+# services talk to each other by service name, so DATABASE_URL and REDIS_URL
+# are overridden below to point at "mysql" and "redis" instead of localhost.
+
+x-app-common: &app-common
+  build: .
+  image: rag-chatbot:latest
+  env_file: .env
+  environment:
+    DATABASE_URL: mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/0
+    CELERY_RESULT_BACKEND: redis://redis:6379/0
+    POSTGRES_HOST: postgres
+  volumes:
+    - uploads:/app/data/uploads
+    - profile_pictures:/app/data/profile_pictures
+    - chroma:/app/data/chroma
+    - hf_cache:/app/data/hf_cache
+  depends_on:
+    mysql:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *app-common
+    container_name: rag-api
+    command: ["/usr/local/bin/entrypoint-api.sh"]
+    ports:
+      - "8000:8000"
+    # Healthy only after entrypoint-api.sh has run `alembic upgrade head` and
+    # uvicorn is answering. /openapi.json is public, so no credentials needed.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  worker:
+    <<: *app-common
+    container_name: rag-worker
+    # Wait for the API, which creates/upgrades the tables the worker uses.
+    # Explicit: a worker-level depends_on REPLACES the merged one from
+    # x-app-common, so MySQL and Redis must be listed again here.
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    command: >
+      celery -A app.workers.celery_app worker
+      --loglevel=info --concurrency=1
+
+  mysql:
+    image: mysql:8.4
+    container_name: rag-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      # Host port 3307 so it does not clash with a local MySQL on 3306.
+      - "${MYSQL_HOST_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # TCP (127.0.0.1) fails during first-time init, unlike the socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Optional: only for VECTOR_STORE=pgvector.
+  # Start with:  docker compose --profile pgvector up --build
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: rag-postgres
+    profiles: ["pgvector"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rag_chatbot}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  redis_data:
+  uploads:
+  profile_pictures:
+  chroma:
+  hf_cache:
+  postgres_data:

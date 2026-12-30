@@ -1,0 +1,28 @@
+# Secrets - settings are passed at runtime with env_file, never baked in
+.env
+.env.*
+!.env.example
+
+# Virtual environments and caches
+venv/
+.venv/
+env/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Local data (lives in Docker volumes instead)
+data/
+
+# Tooling / VCS
+.git/
+.gitignore
+.vscode/
+.idea/
+postman/
+*.zip
+*.md
+!README.md

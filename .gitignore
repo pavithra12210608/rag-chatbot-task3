@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Local data and databases
+data/uploads/*
+data/profile_pictures/*
+data/chroma/*
+data/hf_cache/
+*.db
+*.sqlite
+*.sqlite3
+!data/**/.gitkeep
+
+# Editors
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Accidental local command-output file
+/Get-Content
